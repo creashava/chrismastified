@@ -9,6 +9,6 @@ const SETTINGS = {
     snackCold: "https://docs.google.com/forms/d/e/1FAIpQLSd6CRCQPx7SA6O6MZvCtvilbCsUnhFF6KzjOFQYfYDX2SYCBA/viewform?usp=pp_url&entry.1643200733=Coffee+%2B+Snack+pass,+%E2%82%B9399+(complimentary+coffee+and+snack+included)&entry.244003820=Cold",
   },
 
-  // Shown beside the paid passes and in "How do I pay for a pass?"
-  payment: "After you register, the Taranga team will message you on WhatsApp with how to pay.",
+  // Copied by "Copy the UPI ID". If this ever changes, the two QR pictures (assets/pay-299.png and pay-399.png) must change too.
+  upi: "7411198298-2@ibl",
 };

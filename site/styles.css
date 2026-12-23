@@ -194,6 +194,15 @@ fieldset { border: 0; margin: 0; padding: 0; }
 [data-pass=free] .temp { visibility: hidden; }
 .choice p { max-width: 30ch; min-height: 4.5em; }
 
+.pay { margin-top: 48px; background: url(assets/grain.png) 0 0 / 220px, var(--cream); color: var(--ink); border-radius: 18px; display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 28px 4vw; align-items: center; padding: clamp(20px, 3.4vw, 44px); scroll-margin-top: 84px; }
+.pay[hidden] { display: none; }
+.pay:focus { outline: 0; } .pay :focus-visible { outline-color: var(--crimson); }
+.pay h3 { color: var(--crimson); font-size: clamp(1.5rem, 2.6vw, 2.2rem); }
+.qr { text-align: center; } .qr img { display: block; width: 100%; height: auto; border-radius: 10px; margin-bottom: 10px; image-rendering: pixelated; } .qr p { line-height: 1.3; } .qr b { font-size: 1.5rem; }
+.how { display: grid; gap: 20px; }
+.how ol { display: grid; gap: 12px; counter-reset: h; } .how li { counter-increment: h; display: grid; grid-template-columns: 2rem 1fr; } .how li::before { content: counter(h); font-family: var(--display); color: var(--crimson); }
+.how .btn.line:hover { background: rgb(151 10 20 / .08); }
+
 /* ---------- token steps ---------- */
 .steps ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 34px; margin-top: 46px; counter-reset: n; }
 .steps li { counter-increment: n; position: relative; padding-top: 78px; }
@@ -263,6 +272,7 @@ footer a { display: inline-block; padding: 6px 0; }
     mask: radial-gradient(circle 11px at 6.4rem 0, #0000 97%, #000) 0 0 / 100% 51% no-repeat, radial-gradient(circle 11px at 6.4rem 100%, #0000 97%, #000) 0 100% / 100% 51% no-repeat; }
   .tik .cost { font-size: 2rem; } .tik .what { padding: 16px 18px; } .tik .what b { font-size: 1.25rem; }
   .tik input:checked + span { translate: 0 0; }
+  .pay { grid-template-columns: 1fr; } .qr img { max-width: 260px; margin-inline: auto; }
   .token { width: 170px; } .choice p { min-height: 0; } [data-pass=free] .temp { display: none; }
   .steps ol { grid-template-columns: 1fr; gap: 26px; }
   .steps li { padding: 4px 0 0 78px; min-height: 60px; }

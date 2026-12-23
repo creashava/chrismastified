@@ -23,7 +23,8 @@
 
   /* ---- choosing a pass ---- */
   const picker = $("picker"), go = $("go"), note = $("note"), token = $("token");
-  const label = { free: "Register for free entry", coffee: "Register with Coffee pass", snack: "Register with Coffee + Snack" };
+  const label = { free: "Register for free entry", coffee: "Pay ₹299 and register", snack: "Pay ₹399 and register" };
+  const pay = $("pay"), price = { coffee: 299, snack: 399 };
   let first = "";
   const link = (pass, temp) => { const url = SETTINGS.form[pass === "free" ? "free" : pass + temp]; return url && first ? url + "&entry.189391892=" + encodeURIComponent(first) : url; };
   const point = (a, url) => { if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } };
@@ -32,10 +33,19 @@
     picker.dataset.pass = pass;
     picker.dataset.temp = temp;
     go.textContent = label[pass];
-    point(go, link(pass, temp));
+    pay.hidden = pass === "free";
+    if (pass === "free") point(go, link(pass, temp));
+    else {
+      go.href = "#pay"; go.removeAttribute("target");
+      const n = price[pass], src = `assets/pay-${n}.png`;
+      $("qr").src = src; $("qr").alt = `UPI QR code to pay ₹${n} to Divya`;
+      $("saveqr").href = src; $("saveqr").download = `christmasified-pay-${n}.png`;
+      document.querySelectorAll("[data-amount]").forEach((e) => { e.textContent = "₹" + n; });
+      point($("paid"), link(pass, temp));
+    }
     note.textContent = !SETTINGS.form.free ? "The registration form opens soon."
       : pass === "free" ? "Opens our Google Form. Your ticket comes by email."
-      : "Opens our Google Form. " + SETTINGS.payment;
+      : "Pay by UPI first, then fill in the form. Your ticket comes by email once we have checked the payment.";
   };
   picker.addEventListener("change", (e) => {
     show();
@@ -47,7 +57,13 @@
   free();
   /* a name given in the story is carried into the form */
   addEventListener("named", (e) => { first = e.detail; show(); free(); });
-  document.querySelectorAll("[data-payment]").forEach((e) => { e.textContent = SETTINGS.payment; });
+  $("upi").addEventListener("click", async (e) => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText(SETTINGS.upi); b.textContent = "UPI ID copied"; setTimeout(() => { b.textContent = "Copy the UPI ID"; }, 2500); } catch { b.textContent = SETTINGS.upi; }
+  });
+  /* links from the form: #pay-299 and #pay-399 open the right payment straight away */
+  const jump = () => { const m = { "#pay-299": "p-coffee", "#pay-399": "p-snack" }[location.hash]; if (m) { $(m).checked = true; show(); pay.scrollIntoView({ behavior: "instant" }); } };
+  addEventListener("hashchange", jump); addEventListener("load", jump);
 
   /* ---- copy tags ---- */
   $("copy").addEventListener("click", async (e) => {
