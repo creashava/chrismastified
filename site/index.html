@@ -2,6 +2,8 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-eyElxKvqSGy0Fahr0WwlvZaHb4wtgFvj9Gp4Qb8gZ0c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christmasified, 26 December at Tribal Brew Daily, Mysuru</title>
 <meta name="claude:search" content="Event page for Christmasified, a free Christmas evening of games, jamming, open mic and cake at Tribal Brew Daily in Mysuru on Saturday 26 December 2026. Visitors see the schedule, choose free entry or a coffee pass, and open the registration form. Dark red tartan with cream ticket paper, gold and green, and a paper-cut guitarist. The page opens with Half a Song, a scroll-driven 3D pop-up book about the evening, where the visitor fills the gap in the last photo.">
@@ -14,6 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>
 /* The 3D book needs a graphics chip. Without one, or with reduced motion or data saver on, the same story is shown as printed pages. */
+if(self!==top)document.documentElement.classList.add("in-frame");
 !function(r){var q=new URLSearchParams(location.search).get("story"),c=navigator.connection||{};if(q==="print")return;
 if(q!=="3d"&&(matchMedia("(prefers-reduced-motion: reduce)").matches||c.saveData||navigator.deviceMemory<2))return;
 try{var g=document.createElement("canvas").getContext("webgl2",{failIfMajorPerformanceCaveat:q!=="3d"});if(g){r.classList.add("book3d");var x=g.getExtension("WEBGL_lose_context");x&&x.loseContext()}}catch(e){}}(document.documentElement)
@@ -26,6 +29,7 @@ try{var g=document.createElement("canvas").getContext("webgl2",{failIfMajorPerfo
 </script>
 </head>
 <body>
+<p class="framed">This page is being shown inside another website. <a href="https://christmasified.onrender.com/" target="_blank" rel="noopener">Open the real Christmasified site</a></p>
 <a class="skip" href="#passes">Skip to passes</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="g"><stop stop-color="#ffd27a" stop-opacity=".75"/><stop offset=".45" stop-color="#ffb84a" stop-opacity=".22"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient></defs></svg>
 
@@ -51,8 +55,8 @@ try{var g=document.createElement("canvas").getContext("webgl2",{failIfMajorPerfo
           <button class="quiet in2d" id="lights" type="button" hidden>Switch off the lights</button>
         </div>
         <div class="man">
-          <img src="assets/guitarist.webp" width="960" height="1243" alt="Paper-cut picture of a man with a moustache playing a guitar on a folding chair">
-          <img class="colour" src="assets/guitarist-colour.webp" width="960" height="1243" alt="">
+          <img src="assets/guitarist.webp" loading="lazy" width="960" height="1243" alt="Paper-cut picture of a man with a moustache playing a guitar on a folding chair">
+          <img class="colour" loading="lazy" src="assets/guitarist-colour.webp" width="960" height="1243" alt="">
           <svg class="hat" viewBox="0 0 300 230" aria-hidden="true"><g>
           <path d="M64 186C56 112 96 44 158 38 118 22 48 40 26 104 6 110 2 138 20 150 42 158 58 140 52 122 62 100 80 90 98 90" fill="#cfd3d8" stroke="#cfd3d8" stroke-width="20" stroke-linejoin="round"/>
           <path d="M60 190C52 110 96 36 164 36 226 40 256 100 258 172Z" fill="#b3121c" stroke="#cfd3d8" stroke-width="18" stroke-linejoin="round" paint-order="stroke"/>
@@ -144,7 +148,7 @@ try{var g=document.createElement("canvas").getContext("webgl2",{failIfMajorPerfo
       </div>
     </div>
     <div class="pay" id="pay" hidden tabindex="-1">
-      <div class="qr"><img id="qr" src="assets/pay-299.png" width="686" height="686" alt="UPI QR code to pay ₹299 to Divya"><p><b>Pay <span data-amount>₹299</span></b><br>to DIVYA</p></div>
+      <div class="qr"><img id="qr" loading="lazy" src="assets/pay-299.png" width="686" height="686" alt="UPI QR code to pay ₹299 to Divya"><p><b>Pay <span data-amount>₹299</span></b><br>to DIVYA</p></div>
       <div class="how">
         <h3>Pay <span data-amount>₹299</span>, then tell us the reference</h3>
         <ol>
@@ -253,7 +257,7 @@ try{var g=document.createElement("canvas").getContext("webgl2",{failIfMajorPerfo
 </main>
 
 <footer><div class="wrap">
-  <p>Christmasified is by Taranga and Tribal Brew Daily.</p>
+  <p>Christmasified is by Taranga and Tribal Brew Daily.<br>We use your name, number and email only to run this event and send your ticket.</p>
   <p><a href="https://instagram.com/taranga_org" target="_blank" rel="noopener">@taranga_org</a> and <a href="https://instagram.com/tribalbrewdaily" target="_blank" rel="noopener">@tribalbrewdaily</a> on Instagram</p>
 </div></footer>
 <script src="event.js"></script>

@@ -5,7 +5,11 @@
   /* ---- the 3D pop-up book, only where it can run well ---- */
   if (document.documentElement.classList.contains("book3d")) {
     const s = document.createElement("script"); s.src = "story.js";
-    s.onerror = () => document.documentElement.classList.remove("book3d");
+    /* if the 3D version breaks or never arrives, show the printed one rather than an empty stage */
+    const print = () => document.documentElement.classList.remove("book3d", "book-ready");
+    s.onerror = print;
+    s.onload = () => { if (!window.storyStarted) print(); };
+    setTimeout(() => { if (!document.documentElement.classList.contains("book-ready")) print(); }, 25000);
     document.body.append(s);
   }
 
@@ -18,7 +22,7 @@
   sw.hidden = false;
   let touched = false;
   sw.addEventListener("click", () => { touched = true; light(!open.classList.contains("on")); });
-  const pics = [...document.querySelectorAll(".man img")].map((i) => i.decode().catch(() => {}));
+  const pics = document.documentElement.classList.contains("book3d") ? [] : [...document.querySelectorAll(".man img")].map((i) => i.decode().catch(() => {}));
   Promise.race([Promise.all(pics), new Promise((r) => setTimeout(r, 2500))]).then(() => setTimeout(() => { if (!touched) light(true); }, calm ? 0 : 650));
 
   /* ---- choosing a pass ---- */
@@ -64,6 +68,15 @@
   /* links from the form: #pay-299 and #pay-399 open the right payment straight away */
   const jump = () => { const m = { "#pay-299": "p-coffee", "#pay-399": "p-snack" }[location.hash]; if (m) { $(m).checked = true; show(); pay.scrollIntoView({ behavior: "instant" }); } };
   addEventListener("hashchange", jump); addEventListener("load", jump);
+
+  /* ---- after the event, stop selling ---- */
+  if (Date.now() > Date.parse(SETTINGS.closes)) {
+    document.documentElement.classList.add("over");
+    pay.hidden = true;
+    document.querySelectorAll("[data-register], #paid").forEach((a) => { a.textContent = "The event is over"; a.href = "#reelmas"; a.removeAttribute("target"); });
+    note.textContent = "Thank you for coming. Reelmas winners are announced on 1 January.";
+    picker.querySelectorAll("input").forEach((i) => { i.disabled = true; });
+  }
 
   /* ---- copy tags ---- */
   $("copy").addEventListener("click", async (e) => {

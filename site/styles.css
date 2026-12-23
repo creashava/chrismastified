@@ -49,6 +49,10 @@ button { font: inherit; color: inherit; }
 .btn.line { background: none; box-shadow: inset 0 0 0 2px currentColor; color: inherit; } .btn.line:hover { background: rgb(255 255 255 / .12); }
 .cream .btn.line:hover { background: rgb(151 10 20 / .08); }
 
+.framed { display: none; } .in-frame .framed { display: block; max-width: none; padding: 14px 20px; background: var(--gold); color: var(--ink); text-align: center; }
+.in-frame :is(.pay, .tix, .choice, form) { display: none !important; }
+.over .temp { display: none; }
+
 /* ---------- bar ---------- */
 .bar { position: sticky; top: 0; z-index: 20; background: var(--deep); }
 .bar .wrap { display: flex; align-items: center; gap: 30px; min-height: 64px; }
@@ -129,7 +133,7 @@ button { font: inherit; color: inherit; }
   .book3d .words { gap: 12px; } .book3d .words h2 { font-size: clamp(1.7rem, 7.4vw, 3rem); } .book3d .words p { font-size: clamp(1.12rem, 4.5vw, 1.5rem); line-height: 1.38; } .book3d .words .fact { font-size: clamp(1.06rem, 4.2vw, 1.4rem); }
   .book3d .open h1 { font-size: calc((100vw - 2 * var(--gutter)) / 8.25); } .book3d .pitch { padding-top: 12px; gap: 14px; } .book3d .pitch > p:not(.when) { font-size: clamp(1.15rem, 4.6vw, 1.6rem); }
   .book3d .story { height: calc(8.4 * 84svh); }
-  .bulbs { left: calc(var(--gutter) - 8px); bottom: 10px; } .bulbs button { padding-inline: 5px; } .bulbs span { display: none; } .bulbs button { padding-bottom: 12px; } .bulbs i { width: 12px; height: 18px; }
+  .bulbs { left: calc(var(--gutter) - 8px); bottom: 10px; } .bulbs button { padding-inline: 6px; } .bulbs span { display: none; } .bulbs button { padding-bottom: 12px; } .bulbs i { width: 12px; height: 18px; }
   .sound { bottom: 14px; min-height: 44px; padding: 6px 16px; }
 }
 @media (max-height: 660px) and (min-aspect-ratio: 21/20) {
@@ -140,7 +144,8 @@ button { font: inherit; color: inherit; }
   .book3d .story .btn { min-height: 44px; padding: 4px 20px; font-size: 1.06rem; } .join input { min-height: 44px; width: 9em; } .join label { margin-bottom: 2px; } .sound { bottom: 12px; }
 }
 @media (max-height: 450px) and (min-aspect-ratio: 21/20) { .book3d [data-page="7"] .fact { display: none; } .join > div { flex-wrap: nowrap; } .book3d .join .btn { padding-inline: 14px; white-space: nowrap; } .join input { width: 7.4em; padding-inline: 12px; } }
-@media (max-width: 400px) { .bulbs button { padding-inline: 4px; } .sound span { font-size: 1.06rem; } }
+@media (max-width: 400px) { .sound { padding: 6px 14px; } .sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (max-width: 330px) { .bar .name { font-size: 1.05rem; } .bar .btn { padding-inline: 12px; font-size: 1rem; } .btn { padding-inline: 18px; } }
 
 /* ---------- perforated paper ---------- */
 .perf { --r: 13px; --s: 46px; position: relative; padding: clamp(76px, 10vw, 128px) 0;
