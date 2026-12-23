@@ -27,8 +27,8 @@
 
   /* ---- choosing a pass ---- */
   const picker = $("picker"), go = $("go"), note = $("note"), token = $("token");
-  const label = { free: "Register for free entry", coffee: "Pay ₹299 and register", snack: "Pay ₹399 and register" };
-  const pay = $("pay"), price = { coffee: 299, snack: 399 };
+  const label = { free: "Register for free entry", coffee: "Pay ₹199 and register", snack: "Pay ₹299 and register" };
+  const pay = $("pay"), price = { coffee: 199, snack: 299 };
   let first = "";
   const link = (pass, temp) => { const url = SETTINGS.form[pass === "free" ? "free" : pass + temp]; return url && first ? url + "&entry.189391892=" + encodeURIComponent(first) : url; };
   const point = (a, url) => { if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; } };
@@ -65,8 +65,8 @@
     const b = e.currentTarget;
     try { await navigator.clipboard.writeText(SETTINGS.upi); b.textContent = "UPI ID copied"; setTimeout(() => { b.textContent = "Copy the UPI ID"; }, 2500); } catch { b.textContent = SETTINGS.upi; }
   });
-  /* links from the form: #pay-299 and #pay-399 open the right payment straight away */
-  const jump = () => { const m = { "#pay-299": "p-coffee", "#pay-399": "p-snack" }[location.hash]; if (m) { $(m).checked = true; show(); pay.scrollIntoView({ behavior: "instant" }); } };
+  /* links from the form: #pay-199 and #pay-299 open the right payment straight away */
+  const jump = () => { const m = { "#pay-199": "p-coffee", "#pay-299": "p-snack" }[location.hash]; if (m) { $(m).checked = true; show(); pay.scrollIntoView({ behavior: "instant" }); } };
   addEventListener("hashchange", jump); addEventListener("load", jump);
 
   /* ---- after the event, stop selling ---- */
