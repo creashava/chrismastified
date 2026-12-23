@@ -10,7 +10,7 @@ const SETTINGS = {
   },
 
   // After this moment the buttons stop offering passes. The form closes itself at the same time.
-  closes: "2026-12-26T21:00:00+05:30",
+  closes: "2026-12-26T20:00:00+05:30",
 
   // Copied by "Copy the UPI ID". If this ever changes, the two QR pictures (assets/pay-199.png and pay-299.png) must change too.
   upi: "7411198298-2@ibl",

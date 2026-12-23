@@ -95,7 +95,7 @@
   const mark = () => {
     const now = Date.now();
     const at = rows.map((r) => Date.parse("2026-12-26T" + r.dataset.at + ":00+05:30"));
-    const end = Date.parse("2026-12-26T21:30:00+05:30");
+    const end = Date.parse("2026-12-26T20:00:00+05:30");
     rows.forEach((r, i) => r.classList.toggle("now", now >= at[i] && now < (at[i + 1] ?? end)));
   };
   mark();
